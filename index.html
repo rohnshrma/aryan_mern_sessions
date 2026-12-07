@@ -1,0 +1,69 @@
+<!-- ============================================================
+     index.html  —  The entry point of our web page
+     ------------------------------------------------------------
+     Whenever we open any website, the browser first looks for an
+     "index.html" file. That is why this name is kept. HTML's only
+     job is STRUCTURE — what content sits where on the page.
+     ============================================================ -->
+
+<!-- This line is called DOCTYPE declaration. It is NOT an HTML tag.
+     It simply tells the browser: "Boss, read this file using the
+     latest HTML5 rules." If we skip this line, the browser goes
+     into something called "quirks mode" and behaves oddly. -->
+<!DOCTYPE html>
+
+<!-- <html> is the ROOT element. Everything on the page must sit
+     inside this tag — it is like the outermost box.
+     lang="en" tells the browser and screen-readers that the
+     content is in English. This also helps Google in SEO. -->
+<html lang="en">
+  <!-- <head> contains META information — that means information
+       ABOUT the page, not the page content itself. Nothing written
+       inside <head> is visible on the screen. -->
+  <head>
+    <!-- charset = character set. UTF-8 is the universal character
+         encoding which supports English, Hindi, emojis, symbols —
+         basically every language. Without this, special characters
+         will show up as weird boxes like "ð" on the screen. -->
+    <meta charset="UTF-8" />
+
+    <!-- This is the VIEWPORT meta tag — the backbone of responsive
+         design (mobile-friendly websites).
+         width=device-width  -> page width should match the actual
+                                device width (mobile = ~390px etc.)
+         initial-scale=1.0   -> on first load, do not zoom in or
+                                zoom out, keep 100% scale.
+         If we remove this line, mobile browsers will render the
+         page at desktop width and everything will look tiny. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- <title> is the text shown on the BROWSER TAB. It is also
+         what Google shows as the blue clickable heading in search
+         results. So always write a meaningful title. -->
+    <title>js sessions</title>
+  </head>
+
+  <!-- <body> holds everything that is actually VISIBLE to the
+       user — headings, paragraphs, images, buttons and so on. -->
+  <body>
+    <!-- <h1> means "heading level 1" — the biggest and the most
+         important heading. Rule of thumb: only ONE <h1> per page.
+         For sub-headings we go h2, h3 ... up to h6. -->
+    <h1>hello world</h1>
+
+    <!-- <script> tag is used to attach JavaScript to our page.
+         JavaScript gives BEHAVIOUR — logic, clicks, calculations.
+
+         src="./script.js" means the JS code is kept in a separate
+         external file. "./" means "in the same folder as this
+         HTML file". Keeping JS in a separate file is a good
+         practice — it is called "separation of concerns".
+
+         IMPORTANT — why is this tag at the BOTTOM of the body?
+         Because HTML loads TOP to BOTTOM. If we place the script
+         in the <head>, the JS will run before the HTML elements
+         are created, and then JS will not be able to find them.
+         So we keep it at the end, just before </body>. -->
+    <script src="./script.js"></script>
+  </body>
+</html>
